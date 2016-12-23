@@ -1,9 +1,3 @@
-#### Table of Contents
-* [Requirements](#Requirements)
-* [Source code](#Source-code)
-* [Build c++ libs](#Build-c++-libs)
-* []
-
 ## Requirements
 
 * JDK 1.8+
