@@ -36,7 +36,7 @@ Currently IndexR plugin is not yet in official Apache Drill project, and we are 
 
 ## Build c++ libs
 
-* Follow the instruction([github.com/shunfei/infobright-4.0.7](https://github.com/shunfei/infobright-4.0.7))], and generate compression libs.
+* Follow the instruction([github.com/shunfei/infobright-4.0.7](https://github.com/shunfei/infobright-4.0.7)), and generate compression libs.
 
 * At the root path of IndexR project, create a folder `lib`, and copy the generated libs into it.
 
