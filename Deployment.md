@@ -75,7 +75,14 @@ log4j.xml
 ## Setup Drill plugin
 
 * Copy all files in `indexr-<version>/indexr-drill` to Drill installation home dir, for example, `/usr/local/drill`. Do it on all Drill nodes in cluster.
-* Modify configuration `${DRILL_HOME}/conf/indexr.config.properties`. It should be keep in sync with **indexr-tool**'s and all nodes.
+* Modify configuration `${DRILL_HOME}/conf/indexr.config.properties`. It should be keep in sync with **indexr-tool**'s and all Drillbit nodes.
+* Modify `${DRILL_HOME}/conf/drill-env.sh`, add `/usr/local/lib` to `LD_LIBRARY_PATH`. e.g.
+
+```
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
+```
+* Synchronize `${DRILL_HOME}/conf` to all Drillbit nodes and restart them.
+
 * Go to Drill Web Console, create an new Storage call **indexr**, and input the follow text, click **Create**.
 
 ```
@@ -96,7 +103,7 @@ cd ${INDEXR-TOOL_HOME}
 bin/tools.sh -settb -t test -c example/test_schema.json
 ```
 
-Do some query via Dill
+Do some query via Dill console
 
 ```shell
 cd ${DRILL_HOME}
