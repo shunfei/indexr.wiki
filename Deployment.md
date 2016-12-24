@@ -6,6 +6,7 @@
 * [Apache Hive](http://hive.apache.org) 0.14+
 * [Apache Drill](http://drill.apache.org) 1.8+. You can visit [http://drill.apache.org/docs/](http://drill.apache.org/docs/) to learn how to deploy and use it.
 * [Apache Zookeeper](http://zookeeper.apache.org). We use v3.4.8, consider using an adaptable version.
+* [Apache Kafka](http://kafka.apache.org) 0.8.0+. *Optional*. Used for realtime ingestion.
 
 ## 
 
@@ -32,7 +33,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 
 * Copy IndexR Hive aux jars `indexr-<version>/indexr-hive/aux/*` to Hive's `HIVE_AUX_JARS_PATH`. `HIVE_AUX_JARS_PATH` can be set in `${HIVE_HOME}/conf/hive-env.sh`.
 * Restart HiveServer2 if you have.
-* Now you should be able to create an IndexR hive tale. e.g.
+* Now you should be able to create an IndexR hive tale via Hive console. e.g.
 
 ```
 CREATE TABLE `test`(
@@ -45,7 +46,7 @@ CREATE TABLE `test`(
 )
 PARTITIONED by (dt string)
 ROW FORMAT SERDE                                                           
-  'io.indexr.hadoop.hive.IndexRSerde'
+  'io.indexr.hive.IndexRSerde'
 STORED AS 
   INPUTFORMAT 'io.indexr.hive.IndexRInputFormat'
   OUTPUTFORMAT 'io.indexr.hive.IndexROutputFormat'
@@ -74,7 +75,7 @@ log4j.xml
 
 ## Setup Drill plugin
 
-* Copy all files in `indexr-<version>/indexr-drill` to Drill installation home dir, for example, `/usr/local/drill`. Do it on all Drill nodes in cluster.
+* Copy all files in `indexr-<version>/indexr-drill/*` to Drill installation home dir, for example, `/usr/local/drill`. Do it on all Drill nodes in cluster.
 * Modify configuration `${DRILL_HOME}/conf/indexr.config.properties`. It should be keep in sync with **indexr-tool**'s and all Drillbit nodes.
 * Modify `${DRILL_HOME}/conf/drill-env.sh`, add `/usr/local/lib` to `LD_LIBRARY_PATH`. e.g.
 
@@ -103,7 +104,7 @@ cd ${INDEXR-TOOL_HOME}
 bin/tools.sh -settb -t test -c example/test_schema.json
 ```
 
-Do some query via Dill console
+Do some query via Drill console
 
 ```shell
 cd ${DRILL_HOME}
