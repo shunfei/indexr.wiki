@@ -13,7 +13,7 @@
 ```shell
 $> git clone git@github.com:shunfei/indexr.git
 $> cd indexr
-$> git checkout release-0.1.0
+$> git checkout master
 ```
 
 * Infobright java compression lib project - [github.com/shunfei/infobright-4.0.7](https://github.com/shunfei/infobright-4.0.7)
