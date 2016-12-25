@@ -76,6 +76,7 @@ log4j.xml
 ## Setup Drill plugin
 
 * Copy all files in `indexr-<version>/indexr-drill/*` to Drill installation home dir, for example, `/usr/local/drill`. Do it on all Drill nodes in cluster.
+* Copy `drill-indexr-storage-<version>.jar` to `${DRILL_HOME}/jars/`.
 * Modify configuration `${DRILL_HOME}/conf/indexr.config.properties`. It should be keep in sync with **indexr-tool**'s and all Drillbit nodes.
 * Modify `${DRILL_HOME}/conf/drill-env.sh`, add `/usr/local/lib` to `LD_LIBRARY_PATH`. e.g.
 
