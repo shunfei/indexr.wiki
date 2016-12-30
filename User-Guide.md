@@ -270,12 +270,12 @@ When the realtime ingestion is setup, the realtime events are continuously group
 
 ```shell
 $> bin/hdfs dfs -ls -R /indexr/segment/test
--rw-r--r--   2 dc supergroup          0 2016-07-02 18:38 /indexr/segment/test/__UPDATE__
-drwxr-xr-x   - dc supergroup          0 2016-07-02 18:29 /indexr/segment/test/dt=20160701/
--rw-r--r--   2 dc supergroup        938 2016-07-02 18:29 /indexr/segment/test/dt=20160701/000000_0
-drwxr-xr-x   - dc supergroup          0 2016-07-02 18:38 /indexr/segment/test/rt/
--rw-r--r--   2 dc supergroup      58661 2016-07-02 18:31 /indexr/segment/test/rt/rtsg.201607021725.e06ca84e-1d65-4f37-a799-b406d01dd10e.seg
--rw-r--r--   2 dc supergroup      34562 2016-07-02 18:38 /indexr/segment/test/rt/rtsg.201607021825.fop91s73-822s-nxk1-0091-pa1dcw9s1slk.seg
+/indexr/segment/test/__UPDATE__
+/indexr/segment/test/dt=20160701/
+/indexr/segment/test/dt=20160701/000000_0
+/indexr/segment/test/rt/
+/indexr/segment/test/rt/rtsg.201607021725.e06ca84e-1d65-4f37-a799-b406d01dd10e.seg
+/indexr/segment/test/rt/rtsg.201607021825.fop91s73-822s-nxk1-0091-pa1dcw9s1slk.seg
 ```
 
 And this could produce problems. `rt` is not a legal hive table partition path, and worse, it contains rows which could belong to different partitions. Those data cannot be managed unless we shuffle them into correct partitions. Luckily IndexR have provided a way out.
@@ -296,14 +296,14 @@ Now let's see what happen.
 
 ```shell
 $> bin/hdfs dfs -ls -R /indexr/segment/test
--rw-r--r--   2 dc supergroup          0 2016-07-02 18:41 /indexr/segment/test/__UPDATE__
-drwxr-xr-x   - dc supergroup          0 2016-07-02 18:41 /indexr/segment/test/dt=20160701/
--rw-r--r--   2 dc supergroup        938 2016-07-02 18:29 /indexr/segment/test/dt=20160701/000000_0
--rw-r--r--   2 dc supergroup        231 2016-07-02 18:41 /indexr/segment/test/dt=20160701/000000_1
-drwxr-xr-x   - dc supergroup          0 2016-07-02 18:41 /indexr/segment/test/dt=20160702/
--rw-r--r--   2 dc supergroup      82731 2016-07-02 18:41 /indexr/segment/test/dt=20160702/000000_0
-drwxr-xr-x   - dc supergroup          0 2016-07-02 18:41 /indexr/segment/test/rt/
-drwxr-xr-x   - dc supergroup          0 2016-07-02 18:41 /indexr/segment/test/rt2his/
+/indexr/segment/test/__UPDATE__
+/indexr/segment/test/dt=20160701/
+/indexr/segment/test/dt=20160701/000000_0
+/indexr/segment/test/dt=20160701/000000_1
+/indexr/segment/test/dt=20160702/
+/indexr/segment/test/dt=20160702/000000_0
+/indexr/segment/test/rt/
+/indexr/segment/test/rt2his/
 ```
 
 The data in `rt` folder have been seperated and moved into `dt=20160701` and `dt=20160702`.
