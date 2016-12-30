@@ -1,1 +1,0 @@
-* [中文使用手册](https://github.com/shunfei/indexr/blob/master/doc/user_manual.md)

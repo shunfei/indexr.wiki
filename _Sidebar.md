@@ -2,7 +2,7 @@
 ### [Architecture][architecture]
 ### [Compilation][compilation]
 ### [Deployment][deployment]
-### [User Manual][user-manual]
+### [User Guide][user-guide]
 
 
 [home]: https://github.com/shunfei/indexr/wiki/Home
@@ -13,4 +13,4 @@
 
 [deployment]: https://github.com/shunfei/indexr/wiki/Deployment
 
-[user-manual]: https://github.com/shunfei/indexr/wiki/User-Manual
+[user-guide]: https://github.com/shunfei/indexr/wiki/User-Guide
