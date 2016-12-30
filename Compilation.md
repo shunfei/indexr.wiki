@@ -13,7 +13,7 @@
 ```shell
 $> git clone git@github.com:shunfei/indexr.git
 $> cd indexr
-$> git checkout master
+$> git checkout <lates-release-tag>
 ```
 
 * Infobright java compression lib project - [github.com/shunfei/infobright-4.0.7](https://github.com/shunfei/infobright-4.0.7)
@@ -21,7 +21,7 @@ $> git checkout master
 ```shell
 $> git clone git@github.com:shunfei/infobright-4.0.7.git
 $> cd infobright-4.0.7
-$> git checkout master
+$> git checkout <lates-release-tag>
 ```
 	
 * IndexR Apache Drill plugin - [github.com/shunfei/drill](https://github.com/shunfei/drill)
@@ -55,7 +55,7 @@ $> ls lib/
 $> cd .../indexr
 $> sh script/setup_all.sh
 $> sh script/release_all.sh
-$> ls distribution/indexr-0.1.0
+$> ls distribution/indexr-<version>
 ```
 
 Expected to list some generated folders:
