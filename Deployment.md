@@ -36,27 +36,22 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 * Now you should be able to create an IndexR hive tale via Hive console. e.g.
 
 ```
-CREATE TABLE `test`(
-  `time` bigint,
+hive (default)> CREATE EXTERNAL TABLE IF NOT EXISTS test (
+  `date` bigint,
   `d1` string,
   `m1` int,
   `m2` bigint,
   `m3` float,
   `m4` double
-)
-PARTITIONED by (dt string)
-ROW FORMAT SERDE                                                           
-  'io.indexr.hive.IndexRSerde'
-STORED AS 
-  INPUTFORMAT 'io.indexr.hive.IndexRInputFormat'
-  OUTPUTFORMAT 'io.indexr.hive.IndexROutputFormat'
-LOCATION
-  '/indexr/segment/test'
+) 
+PARTITIONED BY (`dt` string)
+ROW FORMAT SERDE 'io.indexr.hive.IndexRSerde' 
+STORED AS INPUTFORMAT 'io.indexr.hive.IndexRInputFormat' 
+OUTPUTFORMAT 'io.indexr.hive.IndexROutputFormat' 
+LOCATION '/indexr/segment/test' 
 ;
-
-insert overwrite table test partition (dt='0') values (20160708,'mac',100,192444,1.55,-331.43555);
-select * from test limit 10;
-select d1, sum(m1), sum(m4) from test group by d1 limit 10;
+hive (default)> insert table test partition (dt=20160701) values(20160701,'mac',100,192444,1.55,-331.43555);
+hive (default)> select * from test limit 10;
 ```
 
 ## Deploy indexr-tool
@@ -102,8 +97,27 @@ Create IndexR table by **indexr-tool**
 
 ```shell
 cd ${INDEXR-TOOL_HOME}
-bin/tools.sh -settb -t test -c example/test_schema.json
+bin/tools.sh -settb -t test -c test_schema.json
 ```
+
+`test_schem.json`:
+
+```json
+{
+    "schema":{
+        "columns":
+        [
+            {"name": "date", "dataType": "int"},
+            {"name": "d1", "dataType": "string"},
+            {"name": "m1", "dataType": "int"},
+            {"name": "m2", "dataType": "long"},
+            {"name": "m3", "dataType": "float"},
+            {"name": "m4", "dataType": "double"}
+        ]
+    }
+}
+```
+
 
 Do some query via Drill console
 
