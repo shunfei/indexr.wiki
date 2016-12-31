@@ -328,11 +328,11 @@ insert into table `test` partition (dt = '20160702') select * from rt2his_tmp_ta
 
 Normally we setup a regular interval task to run the script, e.g. run it at 1:00 AM every day.
 
-**Note1** - During the processing of `rt2his`, it has very small chances to produce some errors like `File not found` in IndexR nodes, and queries might fail or incorrect, but it should automatically recover after a very short time. So try to avoid running it at intensive period. 
+**Note1** - During the processing of `rt2his`, it has very small chances to produce some errors like `File not found` in IndexR nodes, and queries might fail, but it should automatically recover after a very short time. So try to avoid running it during intensive period.
 
 **Note2** - Don't run multiple `rt2his` on the same table at the same time, it will make the result unpredictable.
 
-> If your table is not partitioned by one column partition, you can follow the process of rt2his.sh to write your own scrpt.
+> If your table is not partitioned by one column partition, you can follow the process of rt2his.sh to write your own scripts.
 
 ### Update Table Schema
 
@@ -361,7 +361,7 @@ Use `upcol.sh` in indexr-tool.
 	bin/upcol.sh -alt -t test -col '[{"name": "m1", "dataType": "string", "value": "cast(m1, string)"}]'
 	```
 	
-	Those scripts run mapreduce jobs, and could take a while to complete.
+	Those scripts run mapreduce jobs, and could take a while to complete, depends on the size of your table.
 
 ### Drop Table
 
@@ -376,6 +376,8 @@ Remove table in Hive
 ```shell
 hive (default)> drop table test;
 ```
+
+Remove the files on HDFS.
 
 ## Data Management
 
