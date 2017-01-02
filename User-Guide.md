@@ -361,7 +361,7 @@ Use `upcol.sh` in indexr-tool.
 	bin/upcol.sh -alt -t test -col '[{"name": "m1", "dataType": "string", "value": "cast(m1, string)"}]'
 	```
 	
-	Those scripts run mapreduce jobs, and could take a while to complete, depends on the size of your table.
+	Those scripts run mapreduce jobs, and could take a while to complete, depends on the size of your data.
 
 ### Drop Table
 
@@ -387,7 +387,7 @@ Currently you can manage partition data in hive table by hive scripts.
 
 ```
 $> cd .../indexr-tool
-$> bin/tools.sh -cmd notifysu -t test
+$> bin/tools.sh -cmd notifysu -t <table_name>
 ```
 
 ## Query
