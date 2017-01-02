@@ -383,6 +383,13 @@ Remove the files on HDFS.
 
 Currently you can manage partition data in hive table by hive scripts.
 
+**Note** - After updated any data in HDFS, we should notify IndexR to follow up.
+
+```
+$> cd .../indexr-tool
+$> bin/tools.sh -cmd notifysu -t test
+```
+
 ## Query
 
 You can query data by Drill or Hive.
