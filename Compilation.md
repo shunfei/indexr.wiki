@@ -53,6 +53,7 @@ $> ls lib/
 
 ```shell
 $> cd .../indexr
+$> git checkout <latest_release_tag>
 $> sh script/setup_all.sh
 $> sh script/release_all.sh
 $> ls distribution/indexr-<version>
@@ -72,6 +73,7 @@ They are what we need for deployment.
 
 ```shell
 $> cd .../drill
+$> git checkout indexr-drill-1.8.0
 $> cd contrib/storage-indexr
 $> mvn clean install -DskipTests
 $> ls contrib/storage-indexr/target/drill-indexr-storage-1.8.0.jar 
