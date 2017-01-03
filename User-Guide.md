@@ -198,34 +198,39 @@ Edit `test_schema.json`, add the realtime setting.
 
 ```
 
-* `schema` - [required] the schema of table.
-* `schema.columns` - defines all columns of table.
+* `schema` - the schema of table.
+	* `columns` - defines all columns of table.
 * `realtime` - [optional] realtime ingestion settings. Only required when realtime ingestion is needed.
-* `realtime.grouping` - rollup the events or not. If true, `dims` and `metrics` are required.
+	* `grouping` - [optional, default false] rollup the events or not. If true, `dims` and `metrics` are required.
 
 	Rollup will merge those events with the same dimensions together, works like SQL
 	
 	```
-	select time, d1, sum(m1), min(m2), max(m3), first(m4) from table group by time, d1 order by time, d1
+	select time, d1, sum(m1), min(m2), max(m3), first(m4) from table group by time, d1
 	```
 	
 	 It can greatly reduce data size in OLAP scenario, since we don't care about indivatual event, but the whole pictures on dimension groups.
 	
-* `realtime.dims` - the rollup dimensions.
-* `realtime.metrics` - the rollup metrics.
-* `name.alias` - [optional, default none] you can specify alias to column name in events.
-* `tag.setting` - [optional, default accept all] a realtime table can only fetch those events with matching tags.
-	* `tag.field` - the key value of tag in event
-	* `accept.tags` - the tags this table accept
-	* `accept.none` - accept those events without any tags or not
-* `save.period.minutes` - [optional, default 20] the frequency of saving rows in memory to disk. Normally the default setting is good enough for most cases.
-* `upload.period.minutes` - [optional, default 60] the frequency of uploading rows in realtime nodes to storage system. The longer of upload frequency, the better of the rollup, but the more delay of hive table can see.
-* `max.row.memory` - [optional, default 500000] the largest rows this realtime table keep in memory. Normally the default setting is good enough for most cases. If your nodes running on very low memory avaliable machines, consider decrease it.
-* `max.row.realtime` - [optional, default 10000000] the largest rows this realtime table keep in local node before merge them and upload. The larger of max rows, the better of rollup, but the more delay of hive table can see.
-* `fetcher` - the data source setting.
-	* `type` - fetcher type, currently supports `kafka-0.8`
-	* `topic` - kafka topic
-	* `properties` - kafka consumer properties. Please take attention on specifying the correct `group.id`.
+	* `dims` - [required if grouping is `true`] the rollup dimensions.
+	* `metrics` - [required if grouping is `true`] the rollup metrics. Currently supports aggregation functions:
+		* sum
+		* min
+		* max
+		* first
+		* last
+	* `name.alias` - [optional, default none] you can specify alias to column name in events.
+	* `tag.setting` - [optional, default accept all] a realtime table can only fetch those events with matching tags.
+		* `tag.field` - the key value of tag in event
+		* `accept.tags` - the tags this table accept
+		* `accept.none` - accept those events without any tags or not
+	* `save.period.minutes` - [optional, default 20] the frequency of saving rows in memory to disk. Normally the default setting is good enough for most cases.
+	* `upload.period.minutes` - [optional, default 60] the frequency of uploading rows in realtime nodes to storage system. The longer of upload frequency, the better of the rollup, but the more delay of hive table can see.
+	* `max.row.memory` - [optional, default 500000] the largest rows this realtime table keep in memory. Normally the default setting is good enough for most cases. If your nodes running on very low memory avaliable machines, consider decrease it.
+	* `max.row.realtime` - [optional, default 10000000] the largest rows this realtime table keep in local node before merge them and upload. The larger of max rows, the better of rollup, but the more delay of hive table can see.
+	* `fetcher` - the data source setting.
+		* `type` - fetcher type, currently supports `kafka-0.8`
+		* `topic` - kafka topic
+		* `properties` - kafka consumer properties. Please take attention on specifying the correct `group.id`.
 
 
 Now update the table setting by indexr-tool
