@@ -1,7 +1,7 @@
 #### Table Of Contents
 
 * [System Requirements](#system-requirements)
-* [Deploy c++ libs](#deploy-c++-libs)
+* [Deploy cpp libs](#deploy-cpp-libs)
 * [Setup Hive IndexR Plugin](#setup-hive-indexr-plugin)
 * [Deploy indexr-tool](#deploy-indexr-tool)
 * [Setup Drill Plugin](#setup-drill-plugin)
@@ -18,7 +18,7 @@
 
 ## 
 
-## Deploy c++ libs
+## Deploy cpp libs
 
 * Copy all cpp libs `indexr-<version>/lib/*` to `/usr/local/lib/` on all cluster nodes, including those nodes where you may run Hive or **indexr-tool** scripts.
 

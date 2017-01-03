@@ -2,7 +2,7 @@
 
 * [Requirements](#requirements)
 * [Source code](#source-code)
-* [Build c++ libs](#build-c++-libs)
+* [Build cpp libs](#build-cpp-libs)
 * [Build IndexR](#build-indexr)
 * [Build Drill Plugin](#build-drill-plugin)
 
@@ -42,7 +42,7 @@ $> git checkout indexr-drill-1.8.0
 
 Currently IndexR plugin is not yet in official Apache Drill project, and we are working into it.
 
-## Build c++ libs
+## Build cpp libs
 
 * Follow the instruction([github.com/shunfei/infobright-4.0.7](https://github.com/shunfei/infobright-4.0.7)), and generate compression libs.
 
