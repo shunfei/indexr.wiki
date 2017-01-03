@@ -340,7 +340,7 @@ Use `upcol.sh` in indexr-tool.
 
 * Stop any tasks like `rt2his` which could manipulate the data in hive table.
 * Update the table schema in IndexR by editing `test_schema.json` and running script `bin/tools.sh -cmd settb -t tes -c test_schema.json`. This only effects those updated columns, queries on untouched columned should work normally.
-* Update the table schema in Hive by `ALTER TABLE <tb> ADD COLUMNS(...)` or simply dropping the old and creating a new one if your table is in `EXTERNAL` mode.
+* Update the hive table schema by `ALTER TABLE <tb> ADD COLUMNS(...)` or simply dropping the old and creating a new one if your table is in `EXTERNAL` mode.
 * [optional] If your table have setup realtime ingestion, wait for those old segments to upload into storage system, i.e. `rt` folder in hive table path. The duration depends on how many realtime segments data on local IndexR nodes. Normally 20 minutes is safe enough.
 * Update historical segments.
 	* Add columns
