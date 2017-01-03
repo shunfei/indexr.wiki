@@ -6,10 +6,10 @@
 
 * Fast analyze on large dataset
 * Realtime ingestion with zero delay for query
+* Deep integration with Hadoop ecosystem
 * Hardware efficiency
 * Highly avaliable, scalable, manageable and simple
-* Deep integration with Hadoop ecosystem
-* Adapted with popular query engines like Apache Drill, Apache Hive.
+* Adapted with popular query engines like Apache Drill, Apache Hive, etc.
 
 #### Articles
 
