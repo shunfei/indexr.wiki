@@ -1,3 +1,11 @@
+#### Table Of Contents
+
+* [System Requirements](#system-requirements)
+* [Deploy c++ libs](#deploy-c++-libs)
+* [Setup Hive IndexR Plugin](#setup-hive-indexr-plugin)
+* [Deploy indexr-tool](#deploy-indexr-tool)
+* [Setup Drill Plugin](#setup-drill-plugin)
+
 
 ## System Requirements
 
@@ -29,7 +37,7 @@
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 ```
 
-## Setup Hive IndexR plugin
+## Setup Hive IndexR Plugin
 
 * Copy IndexR Hive aux jars `indexr-<version>/indexr-hive/aux/*` to Hive's `HIVE_AUX_JARS_PATH`. `HIVE_AUX_JARS_PATH` can be set in `${HIVE_HOME}/conf/hive-env.sh`.
 * Restart HiveServer2 if you have.
@@ -68,7 +76,7 @@ indexr.config.properties
 log4j.xml
 ```
 
-## Setup Drill plugin
+## Setup Drill Plugin
 
 * Copy all files in `indexr-<version>/indexr-drill/*` to Drill installation home dir `${DRILL_HOME}/`, for example, `/usr/local/drill`. Do it on all Drill nodes in cluster.
 * Copy `drill-indexr-storage-<version>.jar` to `${DRILL_HOME}/jars/`.

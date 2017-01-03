@@ -1,3 +1,11 @@
+#### Table Of Contents
+
+* [Requirements](#requirements)
+* [Source code](#source-code)
+* [Build c++ libs](#build-c++-libs)
+* [Build IndexR](#build-indexr)
+* [Build Drill Plugin](#build-drill-plugin)
+
 ## Requirements
 
 * JDK 1.8+

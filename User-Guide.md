@@ -1,3 +1,15 @@
+#### Table Of Contents
+* [Support Data Types](#support-data-types)
+* [Table Management](#table-management)
+	* [Create Table In IndexR](#create-table-in-indexr)
+	* [Create Table In Hive](#create-table-in-hive)
+	* [Setup Realtime Ingestion](#setup-realtime-ingestion)
+	* [Setup Realtime To Historical](#setup-realtime-to-historical)
+	* [Update Table Schema](#update-table-schema)
+	* [Drop Table](#drop-table)
+* [Data Management](#data-management)
+* [Query](#query)
+
 IndexR currently works as Apache Hive file format and Apache Drill storage plugin. We create and manage IndexR tables via `indexr-tool`, do fast queries via Drill, and update partitions or run long/complex SQLs via Hive. We can also ingest streaming events via Apache Kakfa in realtime.
 
 ## Support Data Types
