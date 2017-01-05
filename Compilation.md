@@ -57,11 +57,24 @@ $> ls lib/
 
 ## Build IndexR
 
-* Go to IndexR project folder, and run the scripts.
+* Go to IndexR project folder. Check the compilation environment setting.
 
 ```shell
 $> cd .../indexr
 $> git checkout <latest_release_tag>
+$> vim script/env.sh
+```
+
+Make sure `MAVEN_PATH` point to your maven local repository path.
+
+```shell
+# local maven repo path
+export MAVEN_PATH=`mvn help:evaluate -Dexpression=settings.localRepository | grep -v '\[INFO\]'`
+```
+
+* Run compilation scripts.
+
+```shell
 $> sh script/setup_all.sh
 $> sh script/release_all.sh
 $> ls distribution/indexr-<version>
