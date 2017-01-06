@@ -37,7 +37,10 @@ $> git checkout <lates-release-tag>
 ```shell
 $> git clone git@github.com:shunfei/drill.git
 $> cd drill
+# For Drill 1.8.0
 $> git checkout indexr-drill-1.8.0
+# For Drill 1.9.0
+$> git checkout indexr-drill-1.9.0
 ```
 
 Currently IndexR plugin is not yet in official Apache Drill project, and we are working into it.
@@ -94,10 +97,15 @@ They are what we need for deployment.
 
 ```shell
 $> cd .../drill
+
+# For Drill 1.8.0
 $> git checkout indexr-drill-1.8.0
+# For Drill 1.9.0
+$> git checkout indexr-drill-1.9.0
+
 $> cd contrib/storage-indexr
 $> mvn clean install -DskipTests
-$> ls contrib/storage-indexr/target/drill-indexr-storage-1.8.0.jar 
+$> ls contrib/storage-indexr/target/drill-indexr-storage-<version>.jar 
 ```
 
-`drill-indexr-storage-1.8.0.jar` is the jar file we need for deployment.
+`drill-indexr-storage-<version>.jar` is the jar file we need for deployment.
