@@ -58,7 +58,7 @@ STORED AS INPUTFORMAT 'io.indexr.hive.IndexRInputFormat'
 OUTPUTFORMAT 'io.indexr.hive.IndexROutputFormat' 
 LOCATION '/indexr/segment/test' 
 ;
-hive (default)> insert table test partition (dt=20160701) values(20160701,'mac',100,192444,1.55,-331.43555);
+hive (default)> insert into table test partition (dt=20160701) values(20160701,'mac',100,192444,1.55,-331.43555);
 hive (default)> select * from test limit 10;
 ```
 
