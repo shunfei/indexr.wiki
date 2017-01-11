@@ -22,6 +22,8 @@
 
 * Copy all cpp libs `indexr-<version>/lib/*` to `/usr/local/lib/` on all cluster nodes, including those nodes where you may run Hive or **indexr-tool** scripts.
 
+* Copy all `boost` libs in `/usr/local/lib` to all cluster nodes, including those nodes where you may run Hive or **indexr-tool** scripts.
+
 * Edit `${HADOOP_HOME}/etc/hadoop/mapred-site.xml`, add `/usr/local/lib` to `LD_LIBRARY_PATH` in `mapred.child.env` parameter. e.g.
 
 ```
