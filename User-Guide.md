@@ -180,6 +180,7 @@ Edit `test_schema.json`, add the realtime setting.
         "fetcher": {
             "type": "kafka-0.8",
             "topic": "test_topic",
+            "number.empty.as.zero": false,
             "properties": {
                 "zookeeper.connect": "localhost:2181",
                 "zookeeper.connection.timeout.ms": "15000",
@@ -230,6 +231,8 @@ Edit `test_schema.json`, add the realtime setting.
 	* `fetcher` - the data source setting.
 		* `type` - fetcher type, currently supports `kafka-0.8`
 		* `topic` - kafka topic
+		* `topics` - kafka topics. If you want to fetch from multiple topics. e.g. `"topis": ["topic0", "topic1"]`
+		* `number.empty.as.zero` - [default `false`]. Sometimes you may want to parse an empty string into `zero` number, you can set this to  `true`. Otherwise it will be treated as illegal event and dropped away.
 		* `properties` - kafka consumer properties. Please take attention on specifying the correct `group.id`.
 
 
