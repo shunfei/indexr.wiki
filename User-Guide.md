@@ -402,7 +402,7 @@ OK
 * Remove segment files on HDFS and notify segment update.
 
 ```
-$> hdfs dfs -rm -r {$indexr.fs.data.root}/segment/test
+$> hdfs dfs -rm -r ${indexr.fs.data.root}/segment/test
 $> .../indexr-tool/bin/tools.sh -cmd notifysu -t test
 ```
 
