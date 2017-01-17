@@ -366,38 +366,59 @@ Use `upcol.sh` in indexr-tool.
 	* Add columns
 	
 	```shell
-	bin/upcol.sh -add -t test -col '[{"name": "m5", "dataType": "long", "value": "100"}]'
+	$> bin/upcol.sh -add -t test -col '[{"name": "m5", "dataType": "long", "value": "100"}]'
 	```
 	Here `value` could be a literal value, or a SQL, e.g. `if((a > b), a + b, a / c)`. You can specify many columns.
 	
 	* Remove columns
 	
 	```shell
-	bin/upcol.sh -del -t test -col m1,m2
+	$> bin/upcol.sh -del -t test -col m1,m2
 	```
 	* Alter columns
 	
 	```shell
-	bin/upcol.sh -alt -t test -col '[{"name": "m1", "dataType": "string", "value": "cast(m1, string)"}]'
+	$> bin/upcol.sh -alt -t test -col '[{"name": "m1", "dataType": "string", "value": "cast(m1, string)"}]'
 	```
 	
 	Those scripts run mapreduce jobs, and could take a while to complete, depends on the size of your data.
 
 ### Drop Table
 
-Remove table in IndexR 
+* Remove all realtime ingestion nodes of the table.
 
-```shell
-bin/tools.sh -cmd rmtb -t test
+```
+$> bin/tools.sh -cmd rttnode -t test
+test:
+-----------
+hostA
+hostB
+$> bin/tools.sh -cmd rmrtt -t test -host hostA,hostB
+OK
 ```
 
-Remove table in Hive 
+* Wait for the realtime segments uploaded to HDFS. The duration depends on how many realtime segments data on local IndexR nodes. Normally 20 minutes is safe enough.
 
-```shell
-hive (default)> drop table test;
+* Remove segment files on HDFS and notify segment update.
+
+```
+$> hdfs dfs -rm -r {$indexr.fs.data.root}/segment/test
+$> .../indexr-tool/bin/tools.sh -cmd notifysu -t test
 ```
 
-Remove the files on HDFS.
+* Check if any data left behinded: `select count(*) from test`
+
+* Remove IndexR table.
+
+```shell
+$> bin/tools.sh -cmd rmtb -t test
+```
+
+* Remove Hive table.
+
+```shell
+$> hive (default)> drop table test;
+```
 
 ## Data Management
 
