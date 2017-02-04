@@ -13,11 +13,11 @@
 
 #### Contact
 
-* email: <indexrdb@gmail.com>
+* Email: <indexrdb@gmail.com>
 * QQ Group: 606666586 (IndexR讨论组)
 
 #### Articles
 
 * [IndexR introduction](https://github.com/shunfei/sfmind/blob/master/indexr.about.en.md)
 * [IndexR 中文简介](https://github.com/shunfei/sfmind/blob/master/indexr.about.cn.md)
-* [IndexR 白皮书](https://github.com/shunfei/sfmind/blob/master/indexr_white_paper/indexr_white_paper.md)
+* [IndexR 技术白皮书](https://github.com/shunfei/sfmind/blob/master/indexr_white_paper/indexr_white_paper.md)
