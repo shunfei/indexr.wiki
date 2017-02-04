@@ -2,7 +2,7 @@
 
 [[https://github.com/shunfei/indexr/blob/master/images/indexr-logo-150x150.png|alt="IndexR Logo"|height=150px|width=150px]]
 
-**IndexR** is a distributed, columnar storage system based on HDFS, which focus on fast analyse, both for massive static(historical) data and rapidly ingesting realtime data. IndexR is designed for OLAP.
+**IndexR** is a distributed, columnar data warehouse based on HDFS, which focus on fast analyse, both for massive static(historical) data and rapidly ingesting realtime data. IndexR is designed for OLAP.
 
 * Fast analyze on large dataset
 * Realtime ingestion with zero delay for query
