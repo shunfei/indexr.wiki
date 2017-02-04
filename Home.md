@@ -11,6 +11,11 @@
 * Highly avaliable, scalable, manageable and simple
 * Adapted with popular query engines like Apache Drill, Apache Hive, etc.
 
+#### Contact
+
+* email: <indexrdb@gmail.com>
+* QQ Group: 606666586 (IndexR讨论组)
+
 #### Articles
 
 * [IndexR introduction](https://github.com/shunfei/sfmind/blob/master/indexr.about.en.md)
