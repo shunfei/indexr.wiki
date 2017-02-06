@@ -24,11 +24,11 @@ $> cd indexr
 $> git checkout <lates-release-tag>
 ```
 
-* Infobright java compression lib project - [github.com/shunfei/infobright-4.0.7](https://github.com/shunfei/infobright-4.0.7)
+* Infobright compress lib project - [github.com/shunfei/indexr-compress-lib](https://github.com/shunfei/indexr-compress-lib)
 
 ```shell
-$> git clone git@github.com:shunfei/infobright-4.0.7.git
-$> cd infobright-4.0.7
+$> git clone git@github.com:shunfei/indexr-compress-lib
+$> cd indexr-compress-lib
 $> git checkout <lates-release-tag>
 ```
 	
@@ -47,33 +47,18 @@ Currently IndexR plugin is not yet in official Apache Drill project, and we are 
 
 ## Build cpp libs
 
-* Follow the instruction([github.com/shunfei/infobright-4.0.7](https://github.com/shunfei/infobright-4.0.7)), and generate compression lib.
+* Follow the instruction([github.com/shunfei/indexr-compress-lib](https://github.com/shunfei/indexr-compress-lib)), and generate compress lib.
 
 * At the root path of IndexR project, create a folder `lib`, and copy the generated lib into it.
 
 ```shell
 $> cd .../indexr
 $> mkdir -p lib
-$> cp .../infobright-4.0.7/java_lib/* lib/
+$> cp .../indexr-compress-lib/lib/* lib/
 $> ls lib/
 ```
 
 ## Build IndexR
-
-* Go to IndexR project folder. Check the compilation environment setting.
-
-```shell
-$> cd .../indexr
-$> git checkout <latest_release_tag>
-$> vim script/env.sh
-```
-
-Make sure `MAVEN_PATH` point to your maven local repository path.
-
-```shell
-# local maven repo path
-export MAVEN_PATH=`mvn help:evaluate -Dexpression=settings.localRepository | grep -v '\[INFO\]'`
-```
 
 * Run compilation scripts.
 

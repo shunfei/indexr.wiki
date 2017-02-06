@@ -10,19 +10,17 @@
 ## System Requirements
 
 * JRE 1.8+
-* [Apache Hadoop](http://hadoop.apache.org) 2.X
-* [Apache Hive](http://hive.apache.org) 0.14+
-* [Apache Drill](http://drill.apache.org) 1.8+. You can visit [http://drill.apache.org/docs/](http://drill.apache.org/docs/) to learn how to deploy and use it.
+* [Apache Hadoop](http://hadoop.apache.org) v2.X
+* [Apache Hive](http://hive.apache.org) v0.14+
+* [Apache Drill](http://drill.apache.org) v1.8+. You can visit [http://drill.apache.org/docs/](http://drill.apache.org/docs/) to learn how to deploy and use it.
 * [Apache Zookeeper](http://zookeeper.apache.org). We use v3.4.8, consider using an adaptable version.
-* [Apache Kafka](http://kafka.apache.org) 0.8.0+. *Optional*. Used for realtime ingestion.
+* [Apache Kafka](http://kafka.apache.org) v0.8.0+. *Optional*. Used for realtime ingestion.
 
-## 
+**Note** - Please make sure you have all those requirements installed corrrectly before deploying IndexR.
 
 ## Deploy cpp libs
 
-* Copy all lib `indexr-<version>/lib/*` to `/usr/local/lib/` on all cluster nodes, including those nodes where you may run Hive or **indexr-tool** scripts.
-
-* Copy all `boost` libs in `/usr/local/lib` to all cluster nodes, including those nodes where you may run Hive or **indexr-tool** scripts.
+* Copy lib file in `indexr-<version>/lib/*` to `/usr/local/lib/` on all cluster nodes, including those nodes where you may run Hive or **indexr-tool** scripts.
 
 * Edit `${HADOOP_HOME}/etc/hadoop/mapred-site.xml`, add `/usr/local/lib` to `LD_LIBRARY_PATH` in `mapred.child.env` parameter. e.g.
 
