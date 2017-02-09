@@ -20,7 +20,9 @@
 
 ## Deploy cpp libs
 
-* Copy lib file in `indexr-<version>/lib/*` to `/usr/local/lib/` on all cluster nodes, including those nodes where you may run Hive or **indexr-tool** scripts.
+* Copy the correct lib file in `indexr-<version>/lib` to `/usr/local/lib/` on all cluster nodes, including those nodes where you may run Hive or **indexr-tool** scripts.
+
+> e.g. On Linux platform, you should use the `libbhcompress.so` file.
 
 * Edit `${HADOOP_HOME}/etc/hadoop/mapred-site.xml`, add `/usr/local/lib` to `LD_LIBRARY_PATH` in `mapred.child.env` parameter. e.g.
 

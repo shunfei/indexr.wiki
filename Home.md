@@ -21,3 +21,8 @@
 * [IndexR introduction](https://github.com/shunfei/sfmind/blob/master/indexr.about.en.md)
 * [IndexR 中文简介](https://github.com/shunfei/sfmind/blob/master/indexr.about.cn.md)
 * [IndexR 技术白皮书](https://github.com/shunfei/sfmind/blob/master/indexr_white_paper/indexr_white_paper.md)
+
+
+#### Getting started
+
+* [Set up a cluster](https://github.com/shunfei/indexr/wiki/Deployment)
