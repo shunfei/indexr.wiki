@@ -1,6 +1,7 @@
 
-* Try using number types, they much more CPU, IO efficient then string.
-* Specify `dims` in realtime ingestion settings, no matter roll up or not. `dims` not only used for grouping dimensions, but also for sorting the rows. Sorting is good for compression and indexing. e.g. 
+* Try using number types, they are much more CPU, IO efficient then strings.
+* Using `grouping` in realtime ingestion if you can. It can greatly reduce data size and increase query speed in Multi-Dimensional Analysis.
+* Specify `dims` in realtime ingestion settings, no matter `grouping` is `true` or not. `dims` not only used for rulling up rows by dimensions, but also for sorting the rows. Sorting is good for compression and indexing. e.g. 
 
 ```
 {
@@ -23,7 +24,7 @@
 
 The rows in realtime segments will be arranged like `SELECT c0, c1, c2 FROM XXX ORDER BY c0, c1`. 
 
-* Optimize Drill settings. Some importances:
+* Optimize Drill. The most important settings:
 	* `planner.width.max_per_node` - Max scan threads per node. Set to a reasonable value to avoid big/slow queries swallowing all machine resources and influences between queries.
 	* `planner.width.max_per_query` - Max scan threads per query.
 	* `planner.in_subquery_threshold` - The IN condition translating to JOIN threshold. We normally set to 100.
