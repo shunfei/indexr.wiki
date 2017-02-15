@@ -19,6 +19,13 @@ IndexR currently works as Apache Hive file format and Apache Drill storage plugi
 * float
 * double
 * string
+* date
+* datetime (timestamp in Hive)
+
+*Note*: If you are using `date` type, make sure that Hive and Hadoop are using the same timezone. e.g. 
+
+* `export HADOOP_CLIENT_OPTS="-Duser.timezone=UTC"` in `hive-env.sh` file. 
+* set `mapreduce.reduce.java.opts` and `mapreduce.map.java.opts` with `-Duser.timezone=UTC` in `mapred-site.xml` file.
 
 ## Table Management
 
