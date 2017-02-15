@@ -3,6 +3,7 @@
 ### [Compilation][compilation]
 ### [Deployment][deployment]
 ### [User Guide][user-guide]
+### [Performance Tuning][performance-tuning]
 
 
 [home]: https://github.com/shunfei/indexr/wiki/Home
@@ -14,3 +15,5 @@
 [deployment]: https://github.com/shunfei/indexr/wiki/Deployment
 
 [user-guide]: https://github.com/shunfei/indexr/wiki/User-Guide
+
+[performance-tuning]: https://github.com/shunfei/indexr/wiki/Performance-Tuning
