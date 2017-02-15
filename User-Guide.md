@@ -15,12 +15,12 @@ IndexR currently works as Apache Hive file format and Apache Drill storage plugi
 ## Support Data Types
 
 * int
-* long (bigint in Hive)
+* bigint (long)
 * float
 * double
-* string
+* varchar (string)
 * date
-* datetime (timestamp in Hive)
+* datetime (timestamp)
 
 *Note*: If you are using `date` type, make sure that Hive and Hadoop are using the same timezone. e.g. 
 
