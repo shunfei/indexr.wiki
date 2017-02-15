@@ -1,7 +1,7 @@
 
 * Try using number types, they are much more CPU, IO efficient then strings.
 * Using `grouping` in realtime ingestion if you can. It can greatly reduce data size and increase query speed in Multi-Dimensional Analysis.
-* Specify `dims` in realtime ingestion settings, no matter `grouping` is `true` or not. `dims` not only used for rulling up rows by dimensions, but also for sorting the rows. Sorting is good for compression and indexing. e.g. 
+* Specify `dims` in realtime ingestion settings, no matter `grouping` is `true` or not. `dims` not only used for rolling up rows by dimensions, but also for sorting the rows. Sorting is good for compression and indexing. e.g. 
 
 ```
 {
