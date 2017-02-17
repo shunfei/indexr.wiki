@@ -14,15 +14,15 @@ IndexR currently works as Apache Hive file format and Apache Drill storage plugi
 
 ## Support Data Types
 
-* int
-* bigint (long)
-* float
-* double
-* varchar (string)
-* date
-* datetime (timestamp)
+* `int`
+* `bigint`, alias: `long`
+* `float`
+* `double`
+* `varchar`, alias: `string`
+* `date`. Format: `2017-02-17`.
+* `datetime`, alias: `timestamp`. Format: `2017-02-17 12:30:03` or `2017-02-17T12:30:03`. Supports millisecond, e.g. `2017-02-17 12:30:03.214`.
 
-*Note*: If you are using `date` type, make sure that Hive and Hadoop are using the same timezone. e.g. 
+*Note*: If you are using `date`, and `datetime` type, make sure that Hive and Hadoop are using the same timezone. e.g. 
 
 * `export HADOOP_CLIENT_OPTS="-Duser.timezone=UTC"` in `hive-env.sh` file. 
 * set `mapreduce.reduce.java.opts` and `mapreduce.map.java.opts` with `-Duser.timezone=UTC` in `mapred-site.xml` file.
