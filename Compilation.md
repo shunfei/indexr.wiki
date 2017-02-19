@@ -21,7 +21,7 @@
 ```shell
 $> git clone git@github.com:shunfei/indexr.git
 $> cd indexr
-$> git checkout <lates-release-tag>
+$> git checkout <indexr-release-tag>
 ```
 
 * Infobright compress lib project - [github.com/shunfei/indexr-compress-lib](https://github.com/shunfei/indexr-compress-lib)
@@ -29,7 +29,7 @@ $> git checkout <lates-release-tag>
 ```shell
 $> git clone git@github.com:shunfei/indexr-compress-lib
 $> cd indexr-compress-lib
-$> git checkout <lates-release-tag>
+$> git checkout <indexr-release-tag>
 ```
 	
 * IndexR Apache Drill plugin - [github.com/shunfei/drill](https://github.com/shunfei/drill)
@@ -38,9 +38,9 @@ $> git checkout <lates-release-tag>
 $> git clone git@github.com:shunfei/drill.git
 $> cd drill
 # For Drill 1.8.0
-$> git checkout indexr-drill-1.8.0
+$> git checkout indexr-<indexr-release-tag>-drill-1.8.0
 # For Drill 1.9.0
-$> git checkout indexr-drill-1.9.0
+$> git checkout indexr-<indexr-release-tag>-drill-1.9.0
 ```
 
 Currently IndexR plugin is not yet in official Apache Drill project, and we are working into it.
