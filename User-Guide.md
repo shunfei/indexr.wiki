@@ -92,7 +92,7 @@ Open Hive console, create a hive table, and insert some rows.
 $> cd .../hive
 $> bin/hive
 hive (default)> CREATE EXTERNAL TABLE IF NOT EXISTS test (
-  `date` bigint,
+  `date` int,
   `d1` string,
   `m1` int,
   `m2` bigint,
