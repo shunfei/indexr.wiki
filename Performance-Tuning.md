@@ -13,6 +13,8 @@
             {"name": "c2", "dataType": "int"}
         ]
     },
+    "mode": "balance",
+    "sort.columns": ["c0", "c1"],
     "realtime":{
         "grouping": false,
         "dims": [
@@ -23,6 +25,8 @@
 ```
 
 The rows in realtime segments will be arranged like `SELECT c0, c1, c2 FROM XXX ORDER BY c0, c1`. 
+
+* Specify `sort.columns` in schema.
 
 * Optimize Drill. The most important settings:
 	* `planner.width.max_per_node` - Max scan threads per node. Set to a reasonable value to avoid big/slow queries swallowing all machine resources and influences between queries.
