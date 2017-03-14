@@ -108,7 +108,7 @@ Create IndexR table by **indexr-tool**
 
 ```shell
 cd ${INDEXR-TOOL_HOME}
-bin/tools.sh -settb -t test -c test_schema.json
+bin/tools.sh -cmd settb -t test -c test_schema.json
 ```
 
 `test_schem.json`:
