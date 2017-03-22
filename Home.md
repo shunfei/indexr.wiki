@@ -25,4 +25,4 @@
 
 #### Getting started
 
-* [Set up a cluster](https://github.com/shunfei/indexr/wiki/Deployment)
+You can start from [Compile from source](https://github.com/shunfei/indexr/wiki/Compilation) and then  [Set up a cluster](https://github.com/shunfei/indexr/wiki/Deployment).
