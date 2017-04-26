@@ -47,7 +47,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 
 ```
 hive (default)> CREATE EXTERNAL TABLE IF NOT EXISTS test (
-  `date` bigint,
+  `date` int,
   `d1` string,
   `m1` int,
   `m2` bigint,
