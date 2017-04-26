@@ -121,7 +121,7 @@ bin/tools.sh -cmd settb -t test -c test_schema.json
             {"name": "date", "dataType": "int"},
             {"name": "d1", "dataType": "string"},
             {"name": "m1", "dataType": "int"},
-            {"name": "m2", "dataType": "long"},
+            {"name": "m2", "dataType": "bigint"},
             {"name": "m3", "dataType": "float"},
             {"name": "m4", "dataType": "double"}
         ]
