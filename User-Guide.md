@@ -112,6 +112,7 @@ TBLPROPERTIES (
 ;
 hive (default)> insert into table test partition (dt=20160701) values(20160701,'mac',100,192444,1.55,-331.43555);
 hive (default)> select * from test limit 10;
+hive (default)> select `date`, sum(m1) from test group by `date` order by sum(m1) desc limit 10;
 ```
 
 Some notes here.
