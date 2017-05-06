@@ -41,7 +41,18 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 
 ## Setup Hive IndexR Plugin
 
-* Copy IndexR Hive aux jars `indexr-<version>/indexr-hive/aux/*` to Hive's `HIVE_AUX_JARS_PATH`. `HIVE_AUX_JARS_PATH` can be set in `${HIVE_HOME}/conf/hive-env.sh`.
+* Copy IndexR Hive aux jars `indexr-<version>/indexr-hive/aux/*` to Hive's `HIVE_AUX_JARS_PATH`. `HIVE_AUX_JARS_PATH` can be set in `${HIVE_HOME}/conf/hive-env.sh`. e.g.
+
+```
+cp -r indexr-<version>/indexr-hive/aux/* /usr/local/hive/aux/
+```
+
+* [Optional] Sometimes you will need to upload those hive aux jars to HDFS in the same path. e.g.
+
+```
+hdfs dfs -put /usr/local/hive/aux/* /usr/local/hive/aux/
+```
+
 * Restart HiveServer2 if you have.
 * Now you should be able to create an IndexR hive table via Hive console. e.g.
 
@@ -70,13 +81,13 @@ hive (default)> select * from test limit 10;
 
 * Copy `indexr-<version>/indexr-tool` to a path, like `/usr/local/indexr-tool`
 * Copy `${HADOOP_CONF}/core-site.xml` and `${HADOOP_CONF}/hdfs-site.xml` to `conf` folder.
-* Modify configurations in `conf` folder.
+* Modify configurations in `conf` folder. Especially the `indexr.fs.connection` setting in `indexr.config.properties`, make sure it is set to the same value as `fs.defaultFS` in `core-site.xml`.
 
-```
-env.sh
-indexr.config.properties
-log4j.xml
-```
+	```
+	env.sh
+	indexr.config.properties
+	log4j.xml
+	```
 
 ## Setup Drill Plugin
 
@@ -91,7 +102,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 ```
 * Synchronize `${DRILL_HOME}/conf` to all Drillbit nodes and restart them.
 
-* Go to Drill Web Console, create an new Storage call **indexr**, and input the follow text, click **Create**.
+* Go to Drill Web Console, create an new Storage call **indexr**, and input the follow text, click **Create**. You only need to do this once in one of your Drill Web Console in the cluster.
 
 ```
 {
