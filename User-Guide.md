@@ -93,7 +93,7 @@ Here is the content of `test_schema.json`:
 		Rollup will merge those events with the same dimensions together, works like SQL
 		
 		```
-		select time, d1, sum(m1), min(m2), max(m3), first(m4) from table group by time, d1
+		select `date`, d1, sum(m1), min(m2), max(m3), first(m4) from table group by `date`, d1
 		```
 		
 		 It can greatly reduce data size in OLAP scenario, since we don't care about indivatual event, but the whole pictures on dimension groups.
