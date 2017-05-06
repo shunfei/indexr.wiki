@@ -43,7 +43,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 
 * Copy IndexR Hive aux jars `indexr-<version>/indexr-hive/aux/*` to Hive's `HIVE_AUX_JARS_PATH`. `HIVE_AUX_JARS_PATH` can be set in `${HIVE_HOME}/conf/hive-env.sh`.
 * Restart HiveServer2 if you have.
-* Now you should be able to create an IndexR hive tale via Hive console. e.g.
+* Now you should be able to create an IndexR hive table via Hive console. e.g.
 
 ```
 hive (default)> CREATE EXTERNAL TABLE IF NOT EXISTS test (
