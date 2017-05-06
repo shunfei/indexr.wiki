@@ -67,15 +67,44 @@ Here is the content of `test_schema.json`:
             {"name": "m4", "dataType": "double"}
         ]
     },
-    "sort.columns": ["date", "d1"]
+    "agg":{
+        "grouping": true,
+        "dims": [
+            "date",
+            "d1"
+        ],
+        "metrics": [
+            {"name": "m1", "agg": "sum"},
+            {"name": "m2", "agg": "min"},
+            {"name": "m3", "agg": "max"},
+            {"name": "m4", "agg": "first"}
+        ]
+    }
 }
 
 ```
 
 * `schema` - [required] the schema of table.
 	* `columns` - defines all columns of table.
-	* `sort.columns` - [optional, defualt not sort. *v0.3.0+*] columns which rows in a segment will sorted by. Sorting is good for indexing, compressing and even the health of your life. You should always specify it.
-
+	* `sort.columns` - [deprecated, use `agg` instead]
+	* `agg` - the pre-aggregation setting, default null.
+		* `grouping` - [optional, default false] rollup the events or not. If true, `dims` and `metrics` are required.
+	
+		Rollup will merge those events with the same dimensions together, works like SQL
+		
+		```
+		select time, d1, sum(m1), min(m2), max(m3), first(m4) from table group by time, d1
+		```
+		
+		 It can greatly reduce data size in OLAP scenario, since we don't care about indivatual event, but the whole pictures on dimension groups.
+		
+		* `dims` - [required if grouping is `true`] the rollup dimensions.
+		* `metrics` - [required if grouping is `true`] the rollup metrics. Currently supports aggregation functions:
+			* sum
+			* min
+			* max
+			* first
+			* last
 ### Create Table In Hive
 
 Besides table in Drill, we also need table in Hive, for table content management. 
@@ -107,7 +136,9 @@ STORED AS INPUTFORMAT 'io.indexr.hive.IndexRInputFormat'
 OUTPUTFORMAT 'io.indexr.hive.IndexROutputFormat' 
 LOCATION '/indexr/segment/test' 
 TBLPROPERTIES (
-'indexr.sort.columns'='date,d1'
+  'indexr.agg.grouping'='true',
+  'indexr.agg.dims'='date,d1',
+  'indexr.agg.metrics'='m1:sum,m2:min,m3:max,m4:first'
 ) 
 ;
 hive (default)> insert into table test partition (dt=20160701) values(20160701,'mac',100,192444,1.55,-331.43555);
@@ -138,7 +169,7 @@ Some notes here.
 * `EXTERNAL` mode is suggested if you want to update the table schema later in minimal effort.
 
 * `TBLPROPERTIES`. 
-	* `indexr.sort.columns` - [optional, default not sort. *v0.3.0+*] columns which rows in a segment will sorted by. Sorting is good for indexing, compressing and even the health of your life. You should always specify it.
+	* `indexr.agg.grouping`, `indexr.agg.dims`, `indexr.agg.metrics` - Rollup settings, especially useful in OLAP scenario.
 
 After updated any data in HDFS, we should notify IndexR to follow up.
 
@@ -168,19 +199,20 @@ Edit `test_schema.json`, add the realtime setting.
             {"name": "m4", "dataType": "double"}
         ]
     },
-    "sort.columns": ["date", "d1"],
-    "realtime":{
-        "grouping": true,
+    "agg":{
+        "grouping": false,
         "dims": [
             "date",
             "d1"
         ],
-        "metrics": [
+        "_metrics": [
             {"name": "m1", "agg": "sum"},
             {"name": "m2", "agg": "min"},
             {"name": "m3", "agg": "max"},
             {"name": "m4", "agg": "first"}
-        ],
+        ]
+    },
+    "realtime":{
         "name.alias": {
             "date": "dt",
             "m1": "m1_alias"
@@ -219,23 +251,7 @@ Edit `test_schema.json`, add the realtime setting.
 * `schema` - the schema of table.
 	* `columns` - defines all columns of table.
 * `realtime` - [optional] realtime ingestion settings. Only required when realtime ingestion is needed.
-	* `grouping` - [optional, default false] rollup the events or not. If true, `dims` and `metrics` are required.
 
-	Rollup will merge those events with the same dimensions together, works like SQL
-	
-	```
-	select time, d1, sum(m1), min(m2), max(m3), first(m4) from table group by time, d1
-	```
-	
-	 It can greatly reduce data size in OLAP scenario, since we don't care about indivatual event, but the whole pictures on dimension groups.
-	
-	* `dims` - [required if grouping is `true`] the rollup dimensions.
-	* `metrics` - [required if grouping is `true`] the rollup metrics. Currently supports aggregation functions:
-		* sum
-		* min
-		* max
-		* first
-		* last
 	* `name.alias` - [optional, default none] you can specify alias to column name in events.
 	* `tag.setting` - [optional, default accept all] a realtime table can only fetch those events with matching tags.
 		* `tag.field` - the key value of tag in event

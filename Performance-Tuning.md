@@ -1,7 +1,6 @@
 
 * Try using number types, they are much more CPU, IO efficient then strings.
-* Using `grouping` in realtime ingestion if you can. It can greatly reduce data size and increase query speed in Multi-Dimensional Analysis.
-* Specify `dims` in realtime ingestion settings, no matter `grouping` is `true` or not. `dims` not only used for rolling up rows by dimensions, but also for sorting the rows. Sorting is good for compression and indexing. e.g. 
+* Specify `agg` settings. You can set `grouping` to true if you want to pre-aggregation those events. And `dims` not only used for rolling up rows by dimensions, but also for sorting the rows. Sorting is good for compression and indexing. e.g. 
 
 ```
 {
@@ -13,20 +12,19 @@
             {"name": "c2", "dataType": "int"}
         ]
     },
-    "mode": "balance",
-    "sort.columns": ["c0", "c1"],
-    "realtime":{
-        "grouping": false,
+    "agg":{
+        "grouping": true,
         "dims": [
             "c0",
             "c1"
         ],
-    ...
+        "metrics": [
+            {"name": "c2", "agg": "sum"}
+        ]
+    }
 ```
 
-The rows in realtime segments will be arranged like `SELECT c0, c1, c2 FROM XXX ORDER BY c0, c1`. 
-
-* Specify `sort.columns` in schema.
+The rows in realtime segments will be arranged like `SELECT c0, c1, sum(c2) FROM XXX GROUP BY c0, c1 ORDER BY c0, c1`. 
 
 * Optimize Drill. The most important settings:
 	* `planner.width.max_per_node` - Max scan threads per node. Set to a reasonable value to avoid big/slow queries swallowing all machine resources and influences between queries.
