@@ -1,4 +1,5 @@
 
+
 * Try using number types, they are much more CPU, IO efficient then strings.
 * Specify `agg` settings. You can set `grouping` to true if you want to pre-aggregation those events. And `dims` not only used for rolling up rows by dimensions, but also for sorting the rows. Sorting is good for compression and indexing. e.g. 
 
