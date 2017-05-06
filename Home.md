@@ -18,7 +18,7 @@
 
 #### Commercial Services
 
-* [IndexREE](https://github.com/shunfei/indexr/wiki/Commercial-Services)
+* [IndexREE](https://github.com/shunfei/indexr/wiki/indexree)
 
 #### Articles
 

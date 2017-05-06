@@ -4,7 +4,7 @@
 ### [Deployment][deployment]
 ### [User Guide][user-guide]
 ### [Performance Tuning][performance-tuning]
-### [Commercial Services][commercial-services]
+### [IndexREE][indexree]
 
 
 [home]: https://github.com/shunfei/indexr/wiki/Home
@@ -19,4 +19,4 @@
 
 [performance-tuning]: https://github.com/shunfei/indexr/wiki/Performance-Tuning
 
-[commercial-services]: https://github.com/shunfei/indexr/wiki/Commercial-Services
+[indexree]: https://github.com/shunfei/indexr/wiki/IndexREE
