@@ -67,6 +67,7 @@ Here is the content of `test_schema.json`:
             {"name": "m4", "dataType": "double"}
         ]
     },
+    "mode": "basic",
     "agg":{
         "grouping": true,
         "dims": [
@@ -86,6 +87,7 @@ Here is the content of `test_schema.json`:
 
 * `schema` - [required] the schema of table.
 	* `columns` - defines all columns of table.
+	* `mode` - the segment mode. Open-source IndexR supports `basic` mode, and IndexREE supports faster `vlt` mode.
 	* `sort.columns` - [deprecated, use `agg` instead]
 	* `agg` - the pre-aggregation setting, default null.
 		* `grouping` - [optional, default false] rollup the events or not. If true, `dims` and `metrics` are required.
@@ -136,6 +138,7 @@ STORED AS INPUTFORMAT 'io.indexr.hive.IndexRInputFormat'
 OUTPUTFORMAT 'io.indexr.hive.IndexROutputFormat' 
 LOCATION '/indexr/segment/test' 
 TBLPROPERTIES (
+  'indexr.segment.mode'='basic',
   'indexr.agg.grouping'='true',
   'indexr.agg.dims'='date,d1',
   'indexr.agg.metrics'='m1:sum,m2:min,m3:max,m4:first'
@@ -169,6 +172,7 @@ Some notes here.
 * `EXTERNAL` mode is suggested if you want to update the table schema later in minimal effort.
 
 * `TBLPROPERTIES`. 
+	* `indexr.segment.mode` - the segment mode. Open-source IndexR supports `basic` mode, and IndexREE supports faster `vlt` mode.
 	* `indexr.agg.grouping`, `indexr.agg.dims`, `indexr.agg.metrics` - Rollup settings, especially useful in OLAP scenario.
 
 After updated any data in HDFS, we should notify IndexR to follow up.
@@ -199,6 +203,7 @@ Edit `test_schema.json`, add the realtime setting.
             {"name": "m4", "dataType": "double"}
         ]
     },
+    "mode": "basic",
     "agg":{
         "grouping": false,
         "dims": [
@@ -250,6 +255,8 @@ Edit `test_schema.json`, add the realtime setting.
 
 * `schema` - the schema of table.
 	* `columns` - defines all columns of table.
+* `mode` - the segment mode.
+* `agg` - the pre-aggregation setting, default null. Check previous section for detail.
 * `realtime` - [optional] realtime ingestion settings. Only required when realtime ingestion is needed.
 
 	* `name.alias` - [optional, default none] you can specify alias to column name in events.
