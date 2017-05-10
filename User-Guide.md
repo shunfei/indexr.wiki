@@ -205,12 +205,12 @@ Edit `test_schema.json`, add the realtime setting.
     },
     "mode": "basic",
     "agg":{
-        "grouping": false,
+        "grouping": true,
         "dims": [
             "date",
             "d1"
         ],
-        "_metrics": [
+        "metrics": [
             {"name": "m1", "agg": "sum"},
             {"name": "m2", "agg": "min"},
             {"name": "m3", "agg": "max"},
