@@ -37,10 +37,7 @@ $> git checkout <indexr-release-tag>
 ```shell
 $> git clone git@github.com:shunfei/drill.git
 $> cd drill
-# For Drill 1.8.0
-$> git checkout indexr-<indexr-release-tag>-drill-1.8.0
-# For Drill 1.9.0
-$> git checkout indexr-<indexr-release-tag>-drill-1.9.0
+$> git checkout indexr-<indexr-release-tag>-drill-<drill-version>
 ```
 
 Currently IndexR plugin is not yet in official Apache Drill project, and we are working into it.
