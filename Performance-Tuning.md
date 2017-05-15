@@ -47,9 +47,9 @@ alter system set planner.width.max_per_query = 1000;
 
 You can also following the official Drill document to do furter tunings. [https://drill.apache.org/docs/performance-tuning-introduction/](https://drill.apache.org/docs/performance-tuning-introduction/).
 
-#### Hadoop Short-Circuit Local Reads and version issue.
+#### HDFS Short-Circuit Local Reads
 
-[Short-Circuit Local Reads](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/ShortCircuitLocalReads.html) is highly recommanded in IndexR. It can minimize the hdfs client cost while doing disk IO. Normally you can see at least 35% query speed up after open Short-Circuit Local Reads.
+[HDFS Short-Circuit Local Reads](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/ShortCircuitLocalReads.html) is highly recommanded in IndexR. It can minimize the hdfs client cost while doing disk IO. Normally you can see at least 35% query speed up after open Short-Circuit Local Reads.
 
 You will need to [modify configuration](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/ShortCircuitLocalReads.html) in `hdfs-site.xml` in both Hadoop and Drill, and restart HDFS cluster and Drill cluster.
 
