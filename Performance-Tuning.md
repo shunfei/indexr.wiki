@@ -33,10 +33,11 @@ Specify `agg` settings. You can set `grouping` to true if you want to pre-aggreg
 The rows in realtime segments will be arranged like `SELECT c0, c1, sum(c2) FROM XXX GROUP BY c0, c1 ORDER BY c0, c1`. 
 
 #### Drill settings
-* Optimize Drill. The most important settings:
-	* `planner.width.max_per_node` - Max scan threads per node. Set to a reasonable value to avoid big/slow queries swallowing all machine resources and influences between queries.
-	* `planner.width.max_per_query` - Max scan threads per query.
-	* `planner.in_subquery_threshold` - The IN condition translating to JOIN threshold. We normally set to 100.
+Optimize Drill. The most important settings:
+
+* `planner.width.max_per_node` - Max scan threads per node. Set to a reasonable value to avoid big/slow queries swallowing all machine resources and influences between queries.
+* `planner.width.max_per_query` - Max scan threads per query.
+* `planner.in_subquery_threshold` - The IN condition translating to JOIN threshold. We normally set to 100.
 
 For example, if you have 12 cores and 24 threads on each node, suggestion is first set to the values below, and then twist them with balancing between single query performance and concurrent number.
 
