@@ -49,7 +49,7 @@ You can also following the official Drill document to do furter tunings. [https:
 
 #### HDFS Short-Circuit Local Reads
 
-[HDFS Short-Circuit Local Reads](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/ShortCircuitLocalReads.html) is highly recommanded in IndexR. It can minimize the hdfs client cost while doing disk IO. Normally you can see at least 35% query speed up after open Short-Circuit Local Reads.
+IndexR have done lots of optimization on IO operations since version `0.4.1`. And [HDFS Short-Circuit Local Reads](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/ShortCircuitLocalReads.html) is highly recommanded in IndexR.  It can minimize the hdfs client cost while doing disk IO. Normally you can see at least 35% query speed up after open Short-Circuit Local Reads.
 
 Steps:
 
@@ -73,7 +73,7 @@ chown -R hadoop /var/lib/hadoop-hdfs
   </property>
 ```
 
-* Add `-Djava.library.path=<hadoop native lib dir>` to `DRILL_JAVA_OPTS` in  `drill-env.sh`. For example, your hadoop is installed in `/usr/local/hadoop`, then:
+* Add `-Djava.library.path=<hadoop native lib dir>` to `DRILL_JAVA_OPTS` in  `drill-env.sh`. For example, suppose your Hadoop is installed in `/usr/local/hadoop`, then:
 
 ```
 export DRILL_JAVA_OPTS="... -Djava.library.path=/usr/local/hadoop/lib/native"
