@@ -39,7 +39,7 @@ Optimize Drill. The most important settings:
 * `planner.width.max_per_query` - Max scan threads per query.
 * `planner.in_subquery_threshold` - The IN condition translating to JOIN threshold. We normally set to 100.
 
-For example, if you have 12 cores and 24 threads on each node, suggestion is first set to the values below, and then twist them with balancing between single query performance and concurrent number.
+For example, if you have 12 cores and 24 threads on each node, suggestion is first set to the values below, and then twist them with balancing between single query performance and concurrent ability.
 
 ```
 alter system set planner.width.max_per_node = 5
