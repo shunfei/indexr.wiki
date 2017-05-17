@@ -51,7 +51,41 @@ You can also following the official Drill document to do furter tunings. [https:
 
 [HDFS Short-Circuit Local Reads](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/ShortCircuitLocalReads.html) is highly recommanded in IndexR. It can minimize the hdfs client cost while doing disk IO. Normally you can see at least 35% query speed up after open Short-Circuit Local Reads.
 
-You will need to [modify configuration](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/ShortCircuitLocalReads.html) in `hdfs-site.xml` in both Hadoop and Drill, and restart HDFS cluster and Drill cluster.
+Steps:
+
+* On each Hadoop datanode machine, create dir `/var/lib/hadoop-hdfs` if not exists yet, and chown to the user who running Hadoop process.
+
+```
+mkdir -p /var/lib/hadoop-hdfs
+chown -R hadoop /var/lib/hadoop-hdfs
+```
+
+* Modify `hdfs-site.xml` in both Hadoop (e.g. etc/hadoop/hdfs-site.xml) and Drill (conf/hdfs-site.xml), add
+
+```
+  <property>
+    <name>dfs.client.read.shortcircuit</name>
+    <value>true</value>
+  </property>
+  <property>
+    <name>dfs.domain.socket.path</name>
+    <value>/var/lib/hadoop-hdfs/dn_socket</value>
+  </property>
+```
+
+* Add `-Djava.library.path=<hadoop native lib dir>` to `DRILL_JAVA_OPTS` in  `drill-env.sh`. For example, your hadoop is installed in `/usr/local/hadoop`, then:
+
+```
+export DRILL_JAVA_OPTS="... -Djava.library.path=/usr/local/hadoop/lib/native"
+
+```
+* Restart HDFS cluster and Drill cluster
+* Run some queries, and check your datanode log file. After found some logs like below, means you are good to go!
+
+```
+2017-05-17 12:15:08,855 INFO org.apache.hadoop.hdfs.server.datanode.DataNode.clienttrace: src: 127.0.0.1, dest: 127.0.0.1, op: RELEASE_SHORT_CIRCUIT_FDS, shmId: 40f0d080fa46195d4f3e0c425622f707, slotIdx: 126, srvID: b7d8fa4c-13c5-4cfc-abff-044effc64db7, success: true
+
+```
 
 After you done with configuration, please check carefully whether Short-Circuit Local Reads is actually working or not. If don't, then you may run into Hadoop version incompatible issue. The `libhadoop.so` (see [here](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/NativeLibraries.html)) may not compatible between different hadoop versions. Drill is by default using Hadoop 2.7.1. You will need to recompile your Drill distribution with corresponding Hadoop version. Follow this [commit](https://github.com/shunfei/drill/commit/d6e64183ada9c4b533feab7509351a0f9a7b253e) to modify some Drill code and recompile it. Note that please change `hadoop.version` to your own Hadoop cluster version!
 
