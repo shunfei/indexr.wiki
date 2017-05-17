@@ -172,8 +172,8 @@ Some notes here.
 * `EXTERNAL` mode is suggested if you want to update the table schema later in minimal effort.
 
 * `TBLPROPERTIES`. 
-	* `indexr.segment.mode` - the segment mode. Open-source IndexR supports `basic` mode, and IndexREE supports faster `vlt` mode.
-	* `indexr.agg.grouping`, `indexr.agg.dims`, `indexr.agg.metrics` - Rollup settings, especially useful in OLAP scenario.
+	* `indexr.segment.mode` - the segment mode. Open-source IndexR supports `basic` mode, and IndexREE supports faster `vlt` mode. By default `basic` if your are using IndexR, and `vlt` if IndexREE.
+	* `indexr.agg.grouping`, `indexr.agg.dims`, `indexr.agg.metrics` - Rollup settings, especially useful in OLAP scenario. Free to omit if you don't need to do pre-aggregation. By default none.
 
 After updated any data in HDFS, we should notify IndexR to follow up.
 
