@@ -77,7 +77,7 @@ They are what we need for deployment.
 
 * Go to IndexR Apache Drill project folder [github.com/shunfei/drill](https://github.com/shunfei/drill), and build Drill IndexR plugin.
 
-Note that you should use corresponding indexr version branch of Drill, *NOT* master branch! For example if you are using IndexR release of `indexr-0.4.1` and Drill `1.10.0`, you should use branch `indexr-0.4.0-drill-1.10.0`. In IndexR, we only upgrade the api between `X1.Y1.z` and `X2.Y2.z`.
+Note that you should use corresponding indexr version branch of Drill, *NOT* master branch! In IndexR, we only upgrade the api between `X1.Y1.z` and `X2.Y2.z`. For example if you are using IndexR release of `indexr-0.4.2` and Drill `1.10.0`, you and can use branch `indexr-0.4.0-drill-1.10.0` if `indexr-0.4.2-drill-1.10.0` not exists . 
 
 ```shell
 $> cd .../drill
