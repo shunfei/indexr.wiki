@@ -1,4 +1,9 @@
 
+#### Segment mode
+
+* `vlt` - The `vlt` mode is the brand new designed segment mode and now becomes the default mode in IndexR. It is the fastest storage format on Hadoop in the world. It offers over 2x scan speed of Parquet, with only 75% disk cost. It is great suitable for most cases.
+
+* `basic` - The `basic` mode using the compress algorithm from open source Infobright, see [here](https://github.com/shunfei/indexr-compress-lib). It can compress your data to extremely small size. We  get 10:1 compress ratio in our production environment. And yet the scanning speed is faster than many other storage format. If you want to store very large data set with minimal disk cost, like hundreds of TBs historical trading data over years, it is a good choice to use `basic` mode. With the Rough Set Index we use in IndexR, you can still access your data in least duration.
 
 #### Field Types
 
@@ -31,6 +36,8 @@ Specify `agg` settings. You can set `grouping` to true if you want to pre-aggreg
 ```
 
 The rows in realtime segments will be arranged like `SELECT c0, c1, sum(c2) FROM XXX GROUP BY c0, c1 ORDER BY c0, c1`. 
+
+And don't forget to specify `agg` setting in Hive table schema.
 
 #### Drill settings
 Optimize Drill. The most important settings:
