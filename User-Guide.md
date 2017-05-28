@@ -151,9 +151,9 @@ hive (default)> select `date`, sum(m1) from test group by `date` order by sum(m1
 
 Some notes here.
 
-* We highly suggest using one and only one partition column, e.g. "dt", and a none partition column with the same meaning, e.g. "date".
+* Make sure you have the none partition columns with the same meaning in Hive table schema, e.g. "date" to "dt".
 
-	Here we use `dt` as partition column, `date` as the corresponding none partition column. Partition data by date. It is not necessary but greatly convenient for IndexR to do the realtime to historical transformation by `rt2his.sh` tool.
+	Here we use `dt` as partition column, `date` as the corresponding none partition column. Partition data by date.
 
 * Specify correct FORMAT and SERDE
 
@@ -338,61 +338,35 @@ $> bin/hdfs dfs -ls -R /indexr/segment/test
 /indexr/segment/test/rt/rtsg.201607021825.fop91s73-822s-nxk1-0091-pa1dcw9s1slk.seg
 ```
 
-And this could produce problems. `rt` is not a legal hive table partition path, and worse, it contains rows which could belong to different partitions. Those data cannot be managed unless we shuffle them into correct partitions. Luckily IndexR have provided a way out.
+And this could produce problems. `rt` is not a legal hive table partition path, and worse, it contains rows which could belong to different partitions. Those data cannot be managed unless we shuffle them into correct partitions.
 
-Use `rt2his.sh` in indexr-tool to do the dirty job. Here we assume HiveServer2 have been started up and serve at `jdbc:hive2://localhost:10000`.
+Luckily you can use Hive's Dynamic Partition Inserts.
 
-```shell
-$> cd .../indexr-tool
-$> bin/rt2his.sh -hivecnn "jdbc:hive2://localhost:10000/default;auth=noSasl" -hiveuser dc -hivepwd pwd -table test -segpc \`date\`
+* First create another Hive table, e.g. `test_rt`, with location pointed to `table_path/rt` path.
+
 ```
-params:
+CREATE EXTERNAL TABLE IF NOT EXISTS test_rt (
+  `date` int,
+  `d1` string,
+  `m1` int,
+  `m2` bigint,
+  `m3` float,
+  `m4` double
+)
+ROW FORMAT SERDE 'io.indexr.hive.IndexRSerde' 
+STORED AS INPUTFORMAT 'io.indexr.hive.IndexRInputFormat' 
+OUTPUTFORMAT 'io.indexr.hive.IndexROutputFormat' 
+LOCATION '/indexr/segment/test/rt'
+;
+```
+* And then insert rows from `test_rt` table into the real `test` table. e.g. 
 
-* -hivecnn, -hiveuser, -hivepwd: HiveServer2 jdbc conntion string, connect user and password.
-* -table: the table name
-* -segpc: segment partition column.
+```
+insert into table test partition (dt) select *, `date` from test_rt;
 
-Now let's see what happen.
-
-```shell
-$> bin/hdfs dfs -ls -R /indexr/segment/test
-/indexr/segment/test/__UPDATE__
-/indexr/segment/test/dt=20160701/
-/indexr/segment/test/dt=20160701/000000_0
-/indexr/segment/test/dt=20160701/000000_1
-/indexr/segment/test/dt=20160702/
-/indexr/segment/test/dt=20160702/000000_0
-/indexr/segment/test/rt/
-/indexr/segment/test/rt2his/
 ```
 
-The data in `rt` folder have been seperated and moved into `dt=20160701` and `dt=20160702`.
-
-Here is how `rt2his.sh` work:
-
-* Move all segments in `rt` folder into `rt2his` folder.
-* Notify segment update.
-* Find out all possible partition values from the rows in `rt2his` folder. Pseudo code:
-
-```sql
-select distinct(`date`) from rt2his_tmp_table;
-```
-* For each partition values, select rows and insert into corresponding partition. Pseudo code:
-
-```sql
-insert into table `test` partition (dt = '20160701') select * from rt2his_tmp_table where `date` = 20160701;
-insert into table `test` partition (dt = '20160702') select * from rt2his_tmp_table where `date` = 20160702;
-```
-* Clean up old segments in `rt2his` folder.
-* Notify segment update.
-
-Normally we setup a regular interval task to run the script, e.g. run it at 1:00 AM every day.
-
-**Note1** - During the processing of `rt2his`, it has very small chances to produce some errors like `File not found` in IndexR nodes, and queries might fail, but it should automatically recover after a very short time. So try to avoid running it during intensive period.
-
-**Note2** - Don't run multiple `rt2his` on the same table at the same time, it will make the result unpredictable.
-
-> If your table is not partitioned by one column partition, you can follow the process of rt2his.sh to write your own scripts.
+After that the data in `rt` folder should be moved into corresponding partitions.
 
 ### Update Table Schema
 
