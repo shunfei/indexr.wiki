@@ -11,7 +11,7 @@ Try using number types, they are much more CPU, IO efficient then strings.
 
 #### Table schema
 
-* Add outer index to columns.
+* Add outer index to columns. (v0.5.0+)
 
 We currently support inverted index. Outer index can speed up filtering, especially for strings types. e.g. in IndexR table schema:
 
