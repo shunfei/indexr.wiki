@@ -11,7 +11,37 @@ Try using number types, they are much more CPU, IO efficient then strings.
 
 #### Table schema
 
-Specify `agg` settings. You can set `grouping` to true if you want to pre-aggregation those events. And `dims` not only used for rolling up rows by dimensions, but also for sorting the rows. Sorting is good for compression and indexing. e.g. 
+* Add outer index to columns.
+
+We currently support inverted index. Outer index can speed up filtering, especially for strings types. e.g. in IndexR table schema:
+
+```
+{
+    "schema":{
+        "columns":
+        [
+            {"name": "col0", "dataType": "string", "index": true},
+            ...
+        ]
+    },
+    ...
+```
+
+and in Hive table schema:
+
+```
+TBLPROPERTIES (
+  ...
+  'indexr.index.columns'='col0,col1',
+  ...
+) 
+```
+
+You should reimport your data to take effect after schema updates.
+  
+* Use `agg` settings if you can.
+
+You can set `grouping` to true if you want to pre-aggregation those events. And `dims` not only used for rolling up rows by dimensions, but also for sorting the rows. Sorting is good for compression and indexing. e.g. 
 
 ```
 {
