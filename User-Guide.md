@@ -139,6 +139,7 @@ OUTPUTFORMAT 'io.indexr.hive.IndexROutputFormat'
 LOCATION '/indexr/segment/test' 
 TBLPROPERTIES (
   'indexr.segment.mode'='vlt',
+  'indexr.index.columns'='d1',
   'indexr.agg.grouping'='true',
   'indexr.agg.dims'='date,d1',
   'indexr.agg.metrics'='m1:sum,m2:min,m3:max,m4:first'
@@ -172,6 +173,7 @@ Some notes here.
 * `EXTERNAL` mode is suggested if you want to update the table schema later in minimal effort.
 
 * `TBLPROPERTIES`. 
+	* `indexr.index.columns` - [default not indexed] the columns which are indexed, seperated by comma. e.g. "col0,col1".
 	* `indexr.segment.mode` - [default `vlt`] the segment mode. Supports `basic` and `vlt`.
 	* `indexr.agg.grouping`, `indexr.agg.dims`, `indexr.agg.metrics` - Rollup settings, especially useful in OLAP scenario. Free to omit if you don't need to do pre-aggregation. By default none.
 
@@ -196,7 +198,7 @@ Edit `test_schema.json`, add the realtime setting.
         "columns":
         [
             {"name": "date", "dataType": "int"},
-            {"name": "d1", "dataType": "string"},
+            {"name": "d1", "dataType": "string", "index": true},
             {"name": "m1", "dataType": "int"},
             {"name": "m2", "dataType": "bigint"},
             {"name": "m3", "dataType": "float", "default": "-0.1"},
@@ -254,7 +256,7 @@ Edit `test_schema.json`, add the realtime setting.
 ```
 
 * `schema` - the schema of table.
-	* `columns` - defines all columns of table.
+	* `columns` - defines all columns of table. Here you can decide which column is indexed by `index`.
 * `mode` - [default `vlt`] the segment mode. Supports `basic` and `vlt`.
 * `agg` - the pre-aggregation setting, default null. Check previous section for detail.
 * `realtime` - [optional] realtime ingestion settings. Only required when realtime ingestion is needed.
@@ -340,12 +342,20 @@ $> bin/hdfs dfs -ls -R /indexr/segment/test
 
 And this could produce problems. `rt` is not a legal hive table partition path, and worse, it contains rows which could belong to different partitions. Those data cannot be managed unless we shuffle them into correct partitions.
 
-Luckily you can use Hive's Dynamic Partition Inserts.
+Luckily you can use Hive's [Dynamic Partition Inserts](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DML#LanguageManualDML-DynamicPartitionInserts).
 
-* First create another Hive table, e.g. `test_rt`, with location pointed to `table_path/rt` path.
+* Move all segments in `rt` folder to a new folder, like `rt2his`. And notify segment update.
 
 ```
-CREATE EXTERNAL TABLE IF NOT EXISTS test_rt (
+hdfs dfs -mkdir /indexr/segment/test/rt2his
+hdfs dfs -mv "/indexr/segment/test/rt/*" "/indexr/segment/test/rt2his/"
+tools.sh -cmd notifysu -t test
+```
+
+* Create another Hive table, e.g. `test_rt2his`, with location pointed to `table_path/rt2his` path.
+
+```
+CREATE EXTERNAL TABLE IF NOT EXISTS test_rt2his (
   `date` int,
   `d1` string,
   `m1` int,
@@ -356,17 +366,22 @@ CREATE EXTERNAL TABLE IF NOT EXISTS test_rt (
 ROW FORMAT SERDE 'io.indexr.hive.IndexRSerde' 
 STORED AS INPUTFORMAT 'io.indexr.hive.IndexRInputFormat' 
 OUTPUTFORMAT 'io.indexr.hive.IndexROutputFormat' 
-LOCATION '/indexr/segment/test/rt'
+LOCATION '/indexr/segment/test/rt2his'
 ;
 ```
-* And then insert rows from `test_rt` table into the real `test` table. e.g. 
+
+* Insert rows from `test_rt2his` table into the real `test` table. e.g. 
 
 ```
-insert into table test partition (dt) select *, `date` from test_rt;
+insert into table test partition (dt) select *, `date` from test_rt2his;
 
 ```
+* Remove segments in `rt2his` folder, and notify updates.
 
-After that the data in `rt` folder should be moved into corresponding partitions.
+```
+hdfs dfs -rm -r "/indexr/segment/test/rt2his/*"
+tools.sh -cmd notifysu -t test
+```
 
 ### Update Table Schema
 
