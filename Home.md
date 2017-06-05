@@ -2,14 +2,14 @@
 
 [[https://github.com/shunfei/indexr/blob/master/images/indexr-logo-150x150.png|alt="IndexR Logo"|height=150px|width=150px]]
 
-**IndexR** is a distributed, columnar data warehouse based on HDFS, which focus on fast analyse, both for massive static(historical) data and rapidly ingesting realtime data. IndexR is designed for OLAP.
+**IndexR** is a super fast columnar data formate on HDFS, which focus on fast analyse, both for massive static(historical) data and rapidly ingesting realtime data. IndexR is designed for OLAP. IndexR is greatly suitable for building data warehouse based on Hadoop ecosystem.
 
-* Fast analyze on large dataset
-* Realtime ingestion with zero delay for query
-* Deep integration with Hadoop ecosystem
-* Hardware efficiency
-* Highly avaliable, scalable, manageable and simple
-* Adapted with popular query engines like Apache Drill, Apache Hive, etc.
+* Super fast, 2~4x read speed of Parquet.
+* 3 levels indices supported. Say goodbye to full scan.
+* Suport realtime ingestion. No more wait, analyse anything right after they happen.
+* Hardware efficiency, anyone can use.
+* Realtime and offline pre-aggregation, online schema update, 100% accurate.
+* Deep integration with Hadoop ecosystem. Adapted with popular query engines like Apache Drill, Apache Hive, etc.
 
 #### Contact
 
