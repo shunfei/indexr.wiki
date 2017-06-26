@@ -148,3 +148,9 @@ cd ${DRILL_HOME}
 bin/drill-conf
 0: jdbc:drill:> select * from indexr.test limit 10;
 ```
+
+## Deploy IndexR Spark
+
+**Node**: We only support Spark 2.1.0+.
+
+Simple copy all jars in `indexr-<version>/indexr-spark/jars/*` to `${SPARK_HOME}/jars/`, you are good to go.
