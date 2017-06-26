@@ -67,6 +67,7 @@ Here is the content of `test_schema.json`:
             {"name": "m4", "dataType": "double"}
         ]
     },
+    "location": "/indexr/segment/test",
     "mode": "vlt",
     "agg":{
         "grouping": true,
@@ -87,6 +88,7 @@ Here is the content of `test_schema.json`:
 
 * `schema` - [required] the schema of table.
 	* `columns` - defines all columns of table.
+	* `location` - (v0.6.0+) the data path of table. It will be set to `${indexr.fs.data.root}/segment/<tableName>` if omitted. Node that this option cannot be changed after table creation.
 	* `mode` - [default `vlt`] the segment mode. Supports `basic` and `vlt`.
 	* `sort.columns` - [deprecated, use `agg` instead]
 	* `agg` - the pre-aggregation setting, default null.

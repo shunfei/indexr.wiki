@@ -3,6 +3,7 @@
 ### [Compilation][compilation]
 ### [Deployment][deployment]
 ### [User Guide][user-guide]
+### [IndexR Spark][indexr-spark]
 ### [Performance Tuning][performance-tuning]
 ### [IndexREE][indexree]
 
@@ -16,6 +17,8 @@
 [deployment]: https://github.com/shunfei/indexr/wiki/Deployment
 
 [user-guide]: https://github.com/shunfei/indexr/wiki/User-Guide
+
+[indexr-spark]: https://github.com/shunfei/indexr/wiki/IndexR-Spark
 
 [performance-tuning]: https://github.com/shunfei/indexr/wiki/Performance-Tuning
 
