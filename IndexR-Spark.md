@@ -3,6 +3,8 @@ Using IndexR in Spark
 
 Start from `indexr-0.6.0`, IndexR supports Spark 2.1.0+. You can use Spark to manage and query  tables with IndexR file format. IndexR file format supports all operations Spark supported, like Parquet. 
 
+> Node that IndexR in Spark does not support realtime ingestion, due to the running architecture of Spark.
+
 Following the instruction [here](https://github.com/shunfei/indexr/wiki/Deployment#deploy-indexr-spark) to setup IndexR file format in Spark.
 
 Here we use `test` table with following schemas for example.
