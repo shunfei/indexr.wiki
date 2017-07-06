@@ -399,7 +399,7 @@ Use `upcol.sh` in indexr-tool.
 	```shell
 	$> bin/upcol.sh -add -t test -col '[{"name": "m5", "dataType": "long", "value": "100"}]'
 	```
-	Here `value` could be a literal value, or a SQL, e.g. `if((a > b), a + b, a / c)`. You can specify many columns.
+	Here `value` could be a literal value, or a SQL, e.g. `if((a > b), a + b, a / c)`. You can specify many columns. You can put the json param in a file and reference it by '@', e.g. `-col @add_cols.json`.
 	
 	* Remove columns
 	
