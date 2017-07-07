@@ -42,6 +42,14 @@ $> git checkout indexr-<indexr-version>-drill-<drill-version>
 
 Currently IndexR plugin is not yet in official Apache Drill project, and we are working into it.
 
+**Node** that you can and add other fast 3rdparty maven repository mirror sites to `~/.m2/settings.xml` if your network is slow to access offical site. e.g.
+
+```
+    <mirrors>
+		<mirror>			<id>alimaven</id>			<name>aliyun maven</name>			<url>http://maven.aliyun.com/nexus/content/groups/public/</url>			<mirrorOf>central</mirrorOf>		</mirror>
+	</mirrors>
+```
+
 ## Build cpp libs
 
 * Follow the instruction([github.com/shunfei/indexr-compress-lib](https://github.com/shunfei/indexr-compress-lib)), and generate compress lib.
