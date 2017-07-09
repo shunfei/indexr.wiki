@@ -3,7 +3,7 @@ IndexREE
 
 IndexREE is the enterprise edition of IndexR.
 
-We offers commercial services like consult, training, bug fix and feature request high level.
+We offer commercial services like consult, training, bug fix and feature request high level.
 
 #### Contact
 
