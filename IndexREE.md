@@ -8,4 +8,4 @@ We offer commercial services like consult, training, bug fix and feature request
 #### Contact
 
 * <519178957@qq.com>
-* <indexree@vectorlinetech.com>
+* <indexree@vectorlinex.com>
