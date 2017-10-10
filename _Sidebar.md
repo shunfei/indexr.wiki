@@ -5,7 +5,6 @@
 ### [User Guide][user-guide]
 ### [IndexR Spark][indexr-spark]
 ### [Performance Tuning][performance-tuning]
-### [IndexREE][indexree]
 
 
 [home]: https://github.com/shunfei/indexr/wiki/Home
@@ -22,4 +21,3 @@
 
 [performance-tuning]: https://github.com/shunfei/indexr/wiki/Performance-Tuning
 
-[indexree]: https://github.com/shunfei/indexr/wiki/IndexREE
